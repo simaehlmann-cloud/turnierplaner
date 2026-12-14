@@ -1,12 +1,12 @@
 # =====================================================================
-# TurnierPro - iOS-Build fuer den App Store (iPhone und iPad)
+# Turnierkompass - iOS-Build fuer den App Store (iPhone und iPad)
 #
 # Aufbau nach dem Vorbild von FairMix/.github/workflows/ios.yml.
 #
 # Was passiert wann:
 #   - Jeder Push auf main: baut die App (unsigniert UND signiert) zur
 #     Kontrolle. Es wird NICHTS zu Apple hochgeladen.
-#   - Manueller Start (Actions -> "Build TurnierPro (iOS)" -> Run workflow):
+#   - Manueller Start (Actions -> "Build Turnierkompass (iOS)" -> Run workflow):
 #     baut und laedt zusaetzlich nach App Store Connect hoch.
 #     Jede hochgeladene Build-Nummer ist bei Apple dauerhaft verbraucht -
 #     deshalb nur auf Knopfdruck.
@@ -28,7 +28,7 @@
 #   ASC_KEY_P8                   Inhalt der AuthKey_<ID>.p8, samt BEGIN/END-Zeilen
 # =====================================================================
 
-name: Build TurnierPro (iOS)
+name: Build Turnierkompass (iOS)
 
 on:
   push:
@@ -44,7 +44,7 @@ jobs:
 
     env:
       APP_ID: de.turnierpro.app
-      APP_NAME: TurnierPro
+      APP_NAME: Turnierkompass
       CORDOVA_CLI: '13.0.0'
       CORDOVA_IOS: '8.1.1'
       # Dieselben Plugin-Fassungen, mit denen FairMix im Store laeuft.
@@ -157,7 +157,7 @@ jobs:
           # von diesen ueberschrieben werden.
           cordova prepare ios --no-telemetry
 
-      # App-Name (TurnierPro) und Berechtigungstexte auf Deutsch und
+      # App-Name (Turnierkompass) und Berechtigungstexte auf Deutsch und
       # Englisch. Scheitert dieser Schritt, baut die App trotzdem -
       # dann nur mit dem deutschen Namen. Die Warnung steht in der Zusammenfassung.
       - name: App-Namen lokalisieren (DE/EN)
@@ -173,7 +173,7 @@ jobs:
           if ruby ../tools/ios_localize.rb platforms/ios ../l10n/ios; then
             echo "Lokalisierung eingebunden."
           else
-            echo "::warning::Lokalisierung des App-Namens fehlgeschlagen - die App heisst ueberall TurnierPro." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Lokalisierung des App-Namens fehlgeschlagen - die App heisst ueberall Turnierkompass." | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
       # Die config.xml erklaert nur die Absicht. Was Xcode wirklich baut,
@@ -286,7 +286,7 @@ jobs:
             fehler_melden build_log.txt
             PBX=$(find platforms/ios -maxdepth 2 -name project.pbxproj -not -path '*/Pods/*' | head -1)
             if [ -f "$PBX.ohne-l10n" ]; then
-              echo "::warning::Build mit Lokalisierung fehlgeschlagen - zweiter Versuch ohne (App-Name dann nur TurnierPro)." | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "::warning::Build mit Lokalisierung fehlgeschlagen - zweiter Versuch ohne (App-Name dann nur Turnierkompass)." | tee -a "$GITHUB_STEP_SUMMARY"
               cp "$PBX.ohne-l10n" "$PBX"
               rm -rf platforms/ios/build
               cordova compile ios --debug --emulator --no-telemetry 2>&1 | tee build_log2.txt || { fehler_melden build_log2.txt; exit 1; }
@@ -332,7 +332,7 @@ jobs:
           [ -s "$ZERT" ]   || { echo "::error::Das Zertifikat ließ sich nicht dekodieren."; exit 1; }
           [ -s "$PROFIL" ] || { echo "::error::Das Profil ließ sich nicht dekodieren."; exit 1; }
 
-          # Pruefen, dass das Profil wirklich zu TurnierPro gehoert - ein
+          # Pruefen, dass das Profil wirklich zu Turnierkompass gehoert - ein
           # versehentlich eingefuegtes FairMix-Profil faellt sonst erst beim
           # Signieren mit einer unverstaendlichen Meldung auf.
           PROFIL_PLIST="$RUNNER_TEMP/profil.plist"
@@ -386,7 +386,7 @@ jobs:
         if: steps.signieren.outputs.vorhanden == 'true'
         uses: actions/upload-artifact@v6
         with:
-          name: TurnierPro-ios-ipa
+          name: Turnierkompass-ios-ipa
           path: build/platforms/ios/build/**/*.ipa
           if-no-files-found: error
 

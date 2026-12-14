@@ -1,5 +1,5 @@
 # =====================================================================
-# TurnierPro - Play-Store-Release-Build (signiertes .aab + Test-APK)
+# Turnierkompass - Play-Store-Release-Build (signiertes .aab + Test-APK)
 #
 # EINMALIGE VORBEREITUNG (auf deinem PC, Java muss installiert sein):
 #
@@ -22,9 +22,9 @@
 #      KEY_PASSWORD       = das Key-Passwort (meist gleich dem Keystore-Passwort)
 #
 # Ergebnis jedes Builds:
-#   - TurnierPro-PlayStore-AAB : diese Datei laedst du in der
+#   - Turnierkompass-PlayStore-AAB : diese Datei laedst du in der
 #     Google Play Console hoch
-#   - TurnierPro-Release-APK   : signierte APK zum direkten Testen
+#   - Turnierkompass-Release-APK   : signierte APK zum direkten Testen
 #
 # WICHTIG: Vor jedem Play-Store-Update die version in config.xml erhoehen
 # (z.B. 2.0.0 -> 2.0.1), sonst lehnt Google den Upload ab.
@@ -88,7 +88,7 @@ jobs:
     - name: Create and Setup Cordova Project
       run: |
         set -euo pipefail
-        cordova create app_build de.turnierpro.app TurnierPro
+        cordova create app_build de.turnierpro.app Turnierkompass
         cp index.html app_build/www/index.html
         cp manifest.json app_build/www/manifest.json
         cp sw.js app_build/www/sw.js
@@ -107,7 +107,7 @@ jobs:
     - name: CSP pruefen
       run: |
         set -euo pipefail
-        # TurnierPro laedt nichts nach. Steht in der CSP doch ein externer Host,
+        # Turnierkompass laedt nichts nach. Steht in der CSP doch ein externer Host,
         # wurde index.html versehentlich geaendert - dann lieber abbrechen.
         if grep -o 'http-equiv="Content-Security-Policy"[^>]*' app_build/www/index.html | grep -q 'https\?://'; then
           echo "::error::Die CSP in index.html erlaubt externe Hosts."
@@ -281,7 +281,7 @@ jobs:
       if: env.HAS_KEYSTORE != 'true'
       uses: actions/upload-artifact@v4
       with:
-        name: TurnierPro-Debug-APK
+        name: Turnierkompass-Debug-APK
         path: app_build/platforms/android/app/build/outputs/apk/debug/*.apk
         # Fehlt die Datei, soll der Build rot werden. Vorher gab es nur eine
         # Warnung - der Lauf war gruen, obwohl nichts herauskam.
@@ -354,7 +354,7 @@ jobs:
       if: env.HAS_KEYSTORE == 'true'
       uses: actions/upload-artifact@v4
       with:
-        name: TurnierPro-PlayStore-AAB
+        name: Turnierkompass-PlayStore-AAB
         path: app_build/platforms/android/app/build/outputs/bundle/release/*.aab
         # Fehlt die Datei, soll der Build rot werden. Vorher gab es nur eine
         # Warnung - der Lauf war gruen, obwohl nichts herauskam.
@@ -364,7 +364,7 @@ jobs:
       if: env.HAS_KEYSTORE == 'true'
       uses: actions/upload-artifact@v4
       with:
-        name: TurnierPro-Release-APK
+        name: Turnierkompass-Release-APK
         path: app_build/platforms/android/app/build/outputs/apk/release/*.apk
         # Fehlt die Datei, soll der Build rot werden. Vorher gab es nur eine
         # Warnung - der Lauf war gruen, obwohl nichts herauskam.
