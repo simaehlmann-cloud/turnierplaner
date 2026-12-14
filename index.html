@@ -55,13 +55,13 @@ button { font:inherit; color:inherit; border:0; background:none; cursor:pointer;
 .brand { display:inline-flex; align-items:center; gap:12px; }
 .brand img { border-radius:10px; flex:0 0 38px; box-shadow:0 2px 8px rgba(0,0,0,.4); }
 .brand span { font-size:24px; font-weight:900; letter-spacing:.2px; }
-@media (max-width:430px){ .brand span { font-size:min(20px, 4.6vw); } .brand { gap:8px; } .brand img { width:32px; height:32px; flex-basis:32px; } }
+@media (max-width:480px){ .brand span { font-size:min(20px, 4.6vw); } .brand { gap:8px; } .brand img { width:32px; height:32px; flex-basis:32px; } }
 @media (max-width:340px){ .brand img { display:none; } .brand span { font-size:4.4vw; } }
 #top button#right, #top button#right2 { font-size:22px; }
 #back[hidden], #right[hidden], #right2[hidden], #flags[hidden] { display:none; }
 #flags { display:flex; gap:4px; margin-right:2px; }
-/* Schmale Handys (bis 430 px): Platz fuer den App-Namen "Turnierkompass" in der Kopfzeile */
-@media (max-width:430px){
+/* Handys (bis 480 px): Platz fuer den App-Namen "Turnierkompass" in der Kopfzeile */
+@media (max-width:480px){
   #top { gap:2px; padding-left:6px; padding-right:4px; }
   #top .title { padding-left:2px; }
   #flags { gap:0; margin-right:0; }
@@ -913,7 +913,7 @@ function fmtDate(s){
    DATEN (localStorage)
 --------------------------------------------------------------------- */
 const DATA_KEY = 'turnierpro_data';
-const APP_VERSION = '1.2.0';   // gleich halten mit version="..." in config.xml
+const APP_VERSION = '1.2.1';   // gleich halten mit version="..." in config.xml
 const DEFAULT_CFG = {
   mode: 'groups',          // 'league' | 'groups' | 'ko' | 'kids'
   fields: 2, fieldStyle: 'num', fieldNames: [],
