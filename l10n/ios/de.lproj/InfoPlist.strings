@@ -1,6 +1,6 @@
 /* Name auf dem Home-Bildschirm und Texte der Berechtigungsabfragen (Deutsch) */
-"CFBundleDisplayName" = "TurnierPro";
-"CFBundleName" = "TurnierPro";
-"NSCameraUsageDescription" = "TurnierPro nutzt die Kamera nur, wenn du ein Wappen oder Mannschaftsfoto aufnimmst oder den QR-Code eines Turniers scannst. Bilder bleiben auf deinem Gerät.";
-"NSPhotoLibraryUsageDescription" = "TurnierPro übernimmt nur das Bild, das du für ein Wappen oder Mannschaftsfoto auswählst. Es bleibt auf deinem Gerät.";
-"NSPhotoLibraryAddUsageDescription" = "TurnierPro sichert auf deinen Wunsch exportierte Spielpläne und Tabellen über das Teilen-Menü.";
+"CFBundleDisplayName" = "Turnierkompass";
+"CFBundleName" = "Turnierkompass";
+"NSCameraUsageDescription" = "Turnierkompass nutzt die Kamera nur, wenn du ein Wappen oder Mannschaftsfoto aufnimmst oder den QR-Code eines Turniers scannst. Bilder bleiben auf deinem Gerät.";
+"NSPhotoLibraryUsageDescription" = "Turnierkompass übernimmt nur das Bild, das du für ein Wappen oder Mannschaftsfoto auswählst. Es bleibt auf deinem Gerät.";
+"NSPhotoLibraryAddUsageDescription" = "Turnierkompass sichert auf deinen Wunsch exportierte Spielpläne und Tabellen über das Teilen-Menü.";

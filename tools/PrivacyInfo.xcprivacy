@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  Privacy-Manifest fuer TurnierPro (iOS).
+  Privacy-Manifest fuer Turnierkompass (iOS).
 
   Apple verlangt diese Datei. Ohne sie weist App Store Connect den Upload
   zurueck - erst nach der Verarbeitung, dann ist die Build-Nummer verbraucht.
 
-  Der Inhalt bildet das tatsaechliche Verhalten ab: TurnierPro erhebt
+  Der Inhalt bildet das tatsaechliche Verhalten ab: Turnierkompass erhebt
   nichts, sendet nichts und trackt nicht. Teams, Turniere und Bilder bleiben auf dem Geraet.
   Das deckt sich mit der Datenschutzerklaerung und den Angaben in
   App Store Connect ("Keine Daten erfasst").

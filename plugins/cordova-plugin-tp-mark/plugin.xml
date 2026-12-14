@@ -5,7 +5,7 @@
 
     <name>TpMark</name>
     <description>Merkt sich einen kurzen Wert im iOS-Schluesselbund (bleibt nach Neuinstallation erhalten).
-        TurnierPro nutzt das fuer das bereits verwendete Gratis-Turnier.</description>
+        Turnierkompass nutzt das fuer das bereits verwendete Gratis-Turnier.</description>
     <license>MIT</license>
 
     <engines>

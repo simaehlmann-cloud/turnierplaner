@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8" />
-<!-- Content-Security-Policy: TurnierPro laedt nichts nach. Alles steckt in
+<!-- Content-Security-Policy: Turnierkompass laedt nichts nach. Alles steckt in
      dieser Datei (bzw. in lib/), die App baut von sich aus keine Verbindung
      nach aussen auf.
      'wasm-unsafe-eval' braucht der QR-Scanner (lib/tp-zxing.wasm, WebAssembly).
@@ -12,7 +12,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; font-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
 <meta name="theme-color" content="#111111" />
-<title>TurnierPro</title>
+<title>Turnierkompass</title>
 <link rel="icon" type="image/png" href="image.png">
 <link rel="apple-touch-icon" href="image.png">
 <link rel="manifest" href="manifest.json">
@@ -55,11 +55,19 @@ button { font:inherit; color:inherit; border:0; background:none; cursor:pointer;
 .brand { display:inline-flex; align-items:center; gap:12px; }
 .brand img { border-radius:10px; flex:0 0 38px; box-shadow:0 2px 8px rgba(0,0,0,.4); }
 .brand span { font-size:24px; font-weight:900; letter-spacing:.2px; }
-@media (max-width:430px){ .brand span { font-size:20px; } .brand { gap:8px; } .brand img { width:32px; height:32px; flex-basis:32px; } }
-@media (max-width:360px){ .brand span { font-size:17px; } }
+@media (max-width:430px){ .brand span { font-size:min(20px, 4.6vw); } .brand { gap:8px; } .brand img { width:32px; height:32px; flex-basis:32px; } }
+@media (max-width:340px){ .brand img { display:none; } .brand span { font-size:4.4vw; } }
 #top button#right, #top button#right2 { font-size:22px; }
 #back[hidden], #right[hidden], #right2[hidden], #flags[hidden] { display:none; }
 #flags { display:flex; gap:4px; margin-right:2px; }
+/* Schmale Handys (bis 430 px): Platz fuer den App-Namen "Turnierkompass" in der Kopfzeile */
+@media (max-width:430px){
+  #top { gap:2px; padding-left:6px; padding-right:4px; }
+  #top .title { padding-left:2px; }
+  #flags { gap:0; margin-right:0; }
+  #top button.flag { width:36px; }
+  #top button#right, #top button#right2 { min-width:38px; padding:0 6px; }
+}
 #onb { position:fixed; inset:0; z-index:60; background:var(--bg); display:flex; flex-direction:column; padding:calc(var(--safe-t) + 14px) 22px calc(var(--safe-b) + 22px); }
 #onb[hidden] { display:none; }
 #onb .otop { display:flex; align-items:center; gap:6px; }
@@ -354,7 +362,7 @@ body.beam .wrap.wide { max-width:1600px; }
 <body>
 <header id="top">
   <button id="back" data-act="back" aria-label="Zurück" hidden>‹</button>
-  <div class="title" id="title">TurnierPro</div>
+  <div class="title" id="title">Turnierkompass</div>
   <div id="flags" hidden>
     <button class="flag" data-act="lang" data-v="de" aria-label="Deutsch"><svg viewBox="0 0 5 3" width="30" height="18" aria-hidden="true"><rect width="5" height="1" y="0" fill="#000"/><rect width="5" height="1" y="1" fill="#DD0000"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg></button>
     <button class="flag" data-act="lang" data-v="en" aria-label="English"><svg viewBox="0 0 60 30" width="30" height="18" aria-hidden="true"><clipPath id="gbc"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
@@ -386,16 +394,16 @@ body.beam .wrap.wide { max-width:1600px; }
 <script>
 'use strict';
 /* =====================================================================
-   TurnierPro – Turniere fuer Verein und Sportunterricht planen.
+   Turnierkompass – Turniere fuer Verein und Sportunterricht planen.
    Eine Datei, offline. Daten im localStorage, Bilder in IndexedDB.
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
-   SPRACHE  (App-Name: TurnierPro in beiden Sprachen)
+   SPRACHE  (App-Name: Turnierkompass in beiden Sprachen)
 --------------------------------------------------------------------- */
 const I18N = {
   de: {
-    appName: 'TurnierPro', back: 'Zurück', cancel: 'Abbrechen', save: 'Speichern', del: 'Löschen', add: 'Hinzufügen', create: 'Anlegen',
+    appName: 'Turnierkompass', back: 'Zurück', cancel: 'Abbrechen', save: 'Speichern', del: 'Löschen', add: 'Hinzufügen', create: 'Anlegen',
     remove: 'Entfernen', stepDec: 'Weniger', stepInc: 'Mehr', moveUp: 'Nach oben', change: 'Ändern', choose: 'Auswählen', take: 'Übernehmen', optional: 'optional', later: 'Später', more: 'Mehr',
     continueBtn: 'Fortfahren', settings: 'Einstellungen', share: 'Teilen', version: 'Version',
     heroTitle: 'Turnier planen',
@@ -407,24 +415,24 @@ const I18N = {
     backupNow: 'Jetzt sichern', backupExport: 'Sicherung exportieren', backupExportHint: 'Alle Teams, Turniere und Bilder als Datei',
     backupImport: 'Sicherung importieren', backupImportHint: 'Fehlende Teams und Turniere aus einer Datei ergänzen',
     backupDone: 'Sicherung erstellt.', savedDownloads: 'In „Downloads“ gespeichert.', exportFailed: 'Export fehlgeschlagen.',
-    importError: 'Das ist keine TurnierPro-Sicherung.', imported: (a, b) => 'Importiert: ' + a + ' Teams, ' + b + ' Turniere.',
+    importError: 'Das ist keine Sicherung aus dieser App.', imported: (a, b) => 'Importiert: ' + a + ' Teams, ' + b + ' Turniere.',
     saveFailed: 'Speichern fehlgeschlagen – Speicher voll?', imgSaveFailed: 'Bild konnte nicht gespeichert werden.', imgFailed: 'Bild konnte nicht gelesen werden.',
     copied: 'In die Zwischenablage kopiert.',
     onbSkip: 'Überspringen', onbNext: 'Weiter', onbGo: "Los geht's", onbAgain: 'Einführung ansehen',
     onbSteps: [
-      ['🏆', 'Willkommen bei TurnierPro', 'Turniere für Verein und Sportunterricht planen – vom Spielplan bis zur Siegerehrung. Alles offline, ohne Konto.'],
+      ['🏆', 'Willkommen beim Turnierkompass', 'Turniere für Verein und Sportunterricht planen – vom Spielplan bis zur Siegerehrung. Alles offline, ohne Konto.'],
       ['📋', 'Turnier anlegen', 'Teams eintragen, Modus wählen – Gruppen, jeder gegen jeden, K.-o. oder Kinderfußball – und auslosen. Der Spielplan mit Feldern, Zeiten und Schiris steht sofort.'],
       ['⏱️', 'Am Turniertag', 'Eine Uhr für alle Felder, Ergebnisse antippen, Tabellen rechnen live. Dazu Beamer-Modus und Weitergabe per QR-Code an ein zweites Gerät.'],
       ['🥇', 'Siegerehrung', 'Platz für Platz aufs Podest, mit Torschützenkönig und Urkunden als PDF oder Word. Tipp: Schau dir zuerst das Beispielturnier an.']
     ],
-    recommend: 'TurnierPro weiterempfehlen', rate: 'TurnierPro bewerten', feedback: 'Feedback senden',
-    feedbackSubject: 'TurnierPro – Feedback', feedbackBody: v => 'Hallo Simon,\n\n\n\n---\nTurnierPro ' + v,
-    recommendText: 'Schau dir TurnierPro an – Turniere für Verein und Sportunterricht in Minuten planen: Spielplan, Turnieruhr für alle Felder, Live-Tabellen und Siegerehrung mit Urkunden. Offline, ohne Konto und Werbung.',
+    recommend: 'Turnierkompass weiterempfehlen', rate: 'Turnierkompass bewerten', feedback: 'Feedback senden',
+    feedbackSubject: 'Turnierkompass – Feedback', feedbackBody: v => 'Hallo Simon,\n\n\n\n---\nTurnierkompass ' + v,
+    recommendText: 'Schau dir die App Turnierkompass an – Turniere für Verein und Sportunterricht in Minuten planen: Spielplan, Turnieruhr für alle Felder, Live-Tabellen und Siegerehrung mit Urkunden. Offline, ohne Konto und Werbung.',
     theme: 'Darstellung', themeDark: 'Dunkel', themeLight: 'Hell (Sonne)',
     soundTest: 'Signaltöne testen', soundTestHint: 'Anpfiff, letzte Minute, Ende',
-    aboutTitle: 'Über TurnierPro', privacy: 'Datenschutz', imprint: 'Impressum',
+    aboutTitle: 'Über Turnierkompass', privacy: 'Datenschutz', imprint: 'Impressum',
     aboutText: [
-      '<b>TurnierPro</b> plant Turniere für Verein, Schule und Sportunterricht: Teams eintragen, Modus wählen, auslosen – fertig ist der Spielplan mit Anstoßzeiten, Feldern und Schiedsrichtern.',
+      '<b>Turnierkompass</b> plant Turniere für Verein, Schule und Sportunterricht: Teams eintragen, Modus wählen, auslosen – fertig ist der Spielplan mit Anstoßzeiten, Feldern und Schiedsrichtern.',
       '<b>Modi:</b> Jeder gegen jeden, Gruppen mit Finalrunde (auch beste Dritte und Platzierungsspiele) und reines K.-o.-System mit Freilosen.',
       '<b>Wertung frei einstellbar:</b> Tore, Punkte oder Sätze, Punkte für Sieg/Unentschieden/Niederlage und die Reihenfolge bei Gleichstand (z. B. direkter Vergleich).',
       '<b>Während des Turniers:</b> Ergebnisse antippen, Tabellen rechnen sich selbst. Die Turnieruhr gibt Signale bei Anpfiff, letzter Minute und Ende. Fällt ein Team aus, schalte es auf passiv.',
@@ -579,7 +587,7 @@ const I18N = {
     certPhHint: 'Platzhalter: {{TEAM}} {{PLATZ}} {{TURNIER}} {{DATUM}} {{SPIELER}} {{VEREIN}} {{ORT}} {{TORE}}', certReset: 'Standardtexte', certResetDone: 'Standardtexte wiederhergestellt.',
     certWord: 'Word-Vorlage', certWordHint: 'Lade die Beispiel-Vorlage herunter, gestalte sie in Word (Platzhalter wie {{TEAM}} stehen lassen) und lade sie wieder hoch. Die App füllt sie aus – eine Seite pro Urkunde.',
     certWordOwn: 'Eigene Vorlage aktiv', certWordSample: 'Es wird die Beispiel-Vorlage verwendet.', certWordDl: 'Beispiel herunterladen', certWordUp: 'Vorlage hochladen',
-    docxSampleName: 'TurnierPro_Urkunde_Vorlage', docxTooBig: 'Datei zu groß (max. 6 MB).', docxBad: 'Das ist keine gültige Word-Datei (.docx).',
+    docxSampleName: 'Turnierkompass_Urkunde_Vorlage', docxTooBig: 'Datei zu groß (max. 6 MB).', docxBad: 'Das ist keine gültige Word-Datei (.docx).',
     docxOk: n => 'Vorlage gespeichert – ' + n + ' Platzhalter gefunden.', docxNoPh: 'Vorlage gespeichert, aber keine Platzhalter wie {{TEAM}} gefunden.', docxFail: 'Word-Datei konnte nicht erstellt werden.',
     docx: { title: 'URKUNDE', top: 'Beim', on: 'am', bottom: 'Herzlichen Glückwunsch!', sig1: 'Turnierleitung', sig2: 'Trainer/in' },
     certUpTo: 'Platz 1 bis', certCount: n => n === 1 ? '1 Urkunde' : n + ' Urkunden', certNotFinal: 'Achtung: Der Endstand steht noch nicht fest.',
@@ -622,7 +630,7 @@ const I18N = {
     scanTitle: 'QR-Code scannen', scanHint: 'Kamera auf den Code halten …', scanPhoto: 'Stattdessen Foto aufnehmen', scanPhotoHint: 'Falls die Live-Kamera nicht startet: jeden Code einzeln fotografieren.',
     scanNoCam: 'Kamera nicht verfügbar – bitte die Codes einzeln fotografieren.', scanProgress: (g, n) => g + ' von ' + n + ' Codes erfasst', scanNoCode: 'Auf dem Foto wurde kein Turnier-Code gefunden.',
     lnWarn: w => w + ': noch 1 Minute', lnEnd: w => w + ': Zeit abgelaufen – Abpfiff!',
-    proTitle: 'TurnierPro Pro', proShort: 'alle Funktionen freischalten', proActive: 'Pro ist freigeschaltet – danke!', proIncludes: 'Pro enthält',
+    proTitle: 'Turnierkompass Pro', proShort: 'alle Funktionen freischalten', proActive: 'Pro ist freigeschaltet – danke!', proIncludes: 'Pro enthält',
     proList: ['Unbegrenzt viele Turniere', 'Kinderfußball-Modus', 'Urkunden als PDF und Word – mit Fotos', 'Turnier per Datei und QR weitergeben', 'Alle Signaltöne inkl. eigener Töne', 'Beamer-Modus'],
     proFreeHint: 'Dein erstes Turnier ist gratis – mit allen Funktionen',
     proBuy: p => 'Pro freischalten' + (p ? ' – ' + p : ''), proRestore: 'Käufe wiederherstellen', proOnce: 'Einmalkauf, kein Abo. Gilt für alle deine Geräte mit derselben Apple-ID.',
@@ -631,7 +639,7 @@ const I18N = {
     proThanks: 'Pro ist freigeschaltet – danke!', proNoStore: 'Der App Store ist gerade nicht erreichbar.', proFailed: 'Kauf nicht abgeschlossen.', proRestored: 'Pro wiederhergestellt.', proNothing: 'Kein früherer Kauf gefunden.'
   },
   en: {
-    appName: 'TurnierPro', back: 'Back', cancel: 'Cancel', save: 'Save', del: 'Delete', add: 'Add', create: 'Create',
+    appName: 'Turnierkompass', back: 'Back', cancel: 'Cancel', save: 'Save', del: 'Delete', add: 'Add', create: 'Create',
     remove: 'Remove', stepDec: 'Less', stepInc: 'More', moveUp: 'Move up', change: 'Change', choose: 'Choose', take: 'Apply', optional: 'optional', later: 'Later', more: 'More',
     continueBtn: 'Continue', settings: 'Settings', share: 'Share', version: 'Version',
     heroTitle: 'Plan a tournament',
@@ -643,24 +651,24 @@ const I18N = {
     backupNow: 'Back up now', backupExport: 'Export backup', backupExportHint: 'All teams, tournaments and pictures as a file',
     backupImport: 'Import backup', backupImportHint: 'Add missing teams and tournaments from a file',
     backupDone: 'Backup created.', savedDownloads: 'Saved to “Downloads”.', exportFailed: 'Export failed.',
-    importError: 'This is not a TurnierPro backup.', imported: (a, b) => 'Imported: ' + a + ' teams, ' + b + ' tournaments.',
+    importError: 'This is not a backup from this app.', imported: (a, b) => 'Imported: ' + a + ' teams, ' + b + ' tournaments.',
     saveFailed: 'Saving failed – storage full?', imgSaveFailed: 'Picture could not be saved.', imgFailed: 'Picture could not be read.',
     copied: 'Copied to clipboard.',
     onbSkip: 'Skip', onbNext: 'Next', onbGo: "Let's go", onbAgain: 'Show the introduction',
     onbSteps: [
-      ['🏆', 'Welcome to TurnierPro', 'Plan tournaments for clubs and PE classes – from the schedule to the award ceremony. Fully offline, no account.'],
+      ['🏆', 'Welcome to Turnierkompass', 'Plan tournaments for clubs and PE classes – from the schedule to the award ceremony. Fully offline, no account.'],
       ['📋', 'Create a tournament', 'Add teams, pick a format – groups, round robin, knockout or kids football – and draw. The schedule with pitches, times and referees is ready instantly.'],
       ['⏱️', 'On the day', 'One clock for every pitch, tap in the scores, tables update live. Plus projector mode and handover to a second device by QR code.'],
       ['🥇', 'Award ceremony', 'Place by place up to the podium, with top scorer and certificates as PDF or Word. Tip: have a look at the example tournament first.']
     ],
-    recommend: 'Recommend TurnierPro', rate: 'Rate TurnierPro', feedback: 'Send feedback',
-    feedbackSubject: 'TurnierPro – Feedback', feedbackBody: v => 'Hi Simon,\n\n\n\n---\nTurnierPro ' + v,
-    recommendText: 'Check out TurnierPro – plan tournaments for clubs and PE classes in minutes: schedule, one clock for every pitch, live tables and an award ceremony with certificates. Offline, no account, no ads.',
+    recommend: 'Recommend Turnierkompass', rate: 'Rate Turnierkompass', feedback: 'Send feedback',
+    feedbackSubject: 'Turnierkompass – Feedback', feedbackBody: v => 'Hi Simon,\n\n\n\n---\nTurnierkompass ' + v,
+    recommendText: 'Check out Turnierkompass – plan tournaments for clubs and PE classes in minutes: schedule, one clock for every pitch, live tables and an award ceremony with certificates. Offline, no account, no ads.',
     theme: 'Appearance', themeDark: 'Dark', themeLight: 'Light (sun)',
     soundTest: 'Test signals', soundTestHint: 'Kick-off, last minute, end',
-    aboutTitle: 'About TurnierPro', privacy: 'Privacy', imprint: 'Legal notice',
+    aboutTitle: 'About Turnierkompass', privacy: 'Privacy', imprint: 'Legal notice',
     aboutText: [
-      '<b>TurnierPro</b> plans tournaments for clubs, schools and PE lessons: enter teams, choose a format, draw – and the schedule with kick-off times, pitches and referees is ready.',
+      '<b>Turnierkompass</b> plans tournaments for clubs, schools and PE lessons: enter teams, choose a format, draw – and the schedule with kick-off times, pitches and referees is ready.',
       '<b>Formats:</b> round robin, groups with knockout stage (incl. best third-placed teams and placement matches) and pure knockout with byes.',
       '<b>Flexible scoring:</b> goals, points or sets, points for win/draw/loss and the tie-break order (e.g. head-to-head).',
       '<b>During the tournament:</b> tap results, tables update themselves. The tournament clock signals kick-off, last minute and end. If a team drops out, set it to inactive.',
@@ -809,7 +817,7 @@ const I18N = {
     certPhHint: 'Placeholders: {{TEAM}} {{PLACE}} {{TOURNAMENT}} {{DATE}} {{PLAYER}} {{CLUB}} {{CITY}} {{GOALS}}', certReset: 'Default texts', certResetDone: 'Default texts restored.',
     certWord: 'Word template', certWordHint: 'Download the sample template, design it in Word (keep placeholders like {{TEAM}}) and upload it again. The app fills it in – one page per certificate.',
     certWordOwn: 'Own template active', certWordSample: 'The sample template is used.', certWordDl: 'Download sample', certWordUp: 'Upload template',
-    docxSampleName: 'TurnierPro_certificate_template', docxTooBig: 'File too large (max. 6 MB).', docxBad: 'This is not a valid Word file (.docx).',
+    docxSampleName: 'Turnierkompass_certificate_template', docxTooBig: 'File too large (max. 6 MB).', docxBad: 'This is not a valid Word file (.docx).',
     docxOk: n => 'Template saved – ' + n + ' placeholders found.', docxNoPh: 'Template saved, but no placeholders like {{TEAM}} found.', docxFail: 'Word file could not be created.',
     docx: { title: 'CERTIFICATE', top: 'At the', on: 'on', bottom: 'Congratulations!', sig1: 'Tournament director', sig2: 'Coach' },
     certUpTo: 'Places 1 to', certCount: n => n === 1 ? '1 certificate' : n + ' certificates', certNotFinal: 'Note: the final standings are not complete yet.',
@@ -852,7 +860,7 @@ const I18N = {
     scanTitle: 'Scan QR code', scanHint: 'Point the camera at the code …', scanPhoto: 'Take a photo instead', scanPhotoHint: 'If the live camera does not start: photograph each code separately.',
     scanNoCam: 'Camera not available – please photograph the codes one by one.', scanProgress: (g, n) => g + ' of ' + n + ' codes captured', scanNoCode: 'No tournament code found in the photo.',
     lnWarn: w => w + ': 1 minute left', lnEnd: w => w + ': time is up – final whistle!',
-    proTitle: 'TurnierPro Pro', proShort: 'unlock all features', proActive: 'Pro is unlocked – thank you!', proIncludes: 'Pro includes',
+    proTitle: 'Turnierkompass Pro', proShort: 'unlock all features', proActive: 'Pro is unlocked – thank you!', proIncludes: 'Pro includes',
     proList: ['Unlimited tournaments', 'Kids football mode', 'Certificates as PDF and Word – with photos', 'Pass on tournaments via file and QR', 'All signal sounds incl. your own', 'Projector mode'],
     proFreeHint: 'Your first tournament is free – with all features',
     proBuy: p => 'Unlock Pro' + (p ? ' – ' + p : ''), proRestore: 'Restore purchases', proOnce: 'One-time purchase, no subscription. Valid on all your devices with the same Apple ID.',
@@ -905,7 +913,7 @@ function fmtDate(s){
    DATEN (localStorage)
 --------------------------------------------------------------------- */
 const DATA_KEY = 'turnierpro_data';
-const APP_VERSION = '1.1.1';   // gleich halten mit version="..." in config.xml
+const APP_VERSION = '1.2.0';   // gleich halten mit version="..." in config.xml
 const DEFAULT_CFG = {
   mode: 'groups',          // 'league' | 'groups' | 'ko' | 'kids'
   fields: 2, fieldStyle: 'num', fieldNames: [],
@@ -3288,7 +3296,7 @@ function imageBlocks(x, kind){
 async function backupExport(){
   const data = { app: 'turnierpro', v: 1, at: new Date().toISOString(), teams: DB.teams, tours: DB.tours.filter(x => !isDemo(x)), images: Object.assign({}, IMG), freeId: DB.freeId || undefined };
   try {
-    const r = await saveBlob(new Blob([JSON.stringify(data)], { type: 'application/json' }), fileName('TurnierPro_Sicherung'), 'application/json');
+    const r = await saveBlob(new Blob([JSON.stringify(data)], { type: 'application/json' }), fileName('Turnierkompass_Sicherung'), 'application/json');
     if(r === 'abbruch') return;
     DB.lastBackupAt = Date.now(); save();
     toast(r === 'downloads' ? T().savedDownloads : T().backupDone);
@@ -3461,7 +3469,7 @@ const A = {
   onbEnd(){ ONB = -1; try { localStorage.setItem('tp_onboarding_done', '1'); } catch(e){} renderOnb(); },
   onbShow(){ closeSheet(); ONB = 0; renderOnb(); },
   onbDemo(){ A.onbEnd(); A.demoOpen(); },
-  recommend(){ closeSheet(); const t = T(); shareText(t.recommendText + '\n\n' + DOWNLOAD_URL, 'TurnierPro'); },
+  recommend(){ closeSheet(); const t = T(); shareText(t.recommendText + '\n\n' + DOWNLOAD_URL, 'Turnierkompass'); },
   rate(){ closeSheet(); openExternal(rateHref()); },
   feedback(){ closeSheet(); location.href = feedbackHref(); },
   goTeams(){ go({ v: 'teams' }); },

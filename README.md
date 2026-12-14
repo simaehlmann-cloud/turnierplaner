@@ -1,10 +1,10 @@
-# TurnierPro – Turniere planen für Verein, Schule und Sportunterricht
+# Turnierkompass – Turniere planen für Verein, Schule und Sportunterricht
 
 Offline-App für Trainer:innen, Jugendleiter:innen und Sportlehrkräfte. Aufgebaut wie **PitchPro**:
 eine `index.html`, Cordova-Builds über GitHub Actions für den App Store und Google Play,
 Deutsch/Englisch mit Flaggen auf der Startseite, dunkles Design mit Hell-Modus für die Sonne.
 
-App-Name: **TurnierPro** in allen Sprachen („TourneyPro“ war im App Store schon vergeben) – siehe „Umbenennen“ unten.
+App-Name: **Turnierkompass** in allen Sprachen („TourneyPro“ war im App Store schon vergeben) – siehe „Umbenennen“ unten.
 
 ## Funktionen (Phase 1)
 
@@ -117,7 +117,7 @@ App-Name: **TurnierPro** in allen Sprachen („TourneyPro“ war im App Store sc
    `IOS_TEAM_ID`, `IOS_SIGNING_IDENTITY`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`).
 3. **App Store Connect → Apps → ＋ Neue App:** Plattform iOS, Name (muss im Store einmalig sein),
    Primärsprache Deutsch, Bundle-ID `de.turnierpro.app`, SKU z. B. `turnierpro`.
-4. **GitHub → Actions → „Build TurnierPro (iOS)“ → Run workflow.** Nach 5–30 Minuten erscheint der Build
+4. **GitHub → Actions → „Build Turnierkompass (iOS)“ → Run workflow.** Nach 5–30 Minuten erscheint der Build
    in App Store Connect unter TestFlight.
 5. **TestFlight:** Exportbestimmungen sind beantwortet (`ITSAppUsesNonExemptEncryption = false`).
    Interne Tester (bis 100, Mitglieder deines Teams) sofort; externe Tester (z. B. Kolleg:innen) nach
@@ -142,7 +142,7 @@ Die Workflows sind von PitchPro übernommen und angepasst (App-ID `de.turnierpro
   4. In App Store Connect eine neue App mit dieser Bundle-ID anlegen.
 - `.github/workflows/android.yml` – ohne Secrets eine Debug-APK, mit `KEYSTORE_BASE64`,
   `KEYSTORE_PASSWORD`, `KEY_ALIAS` (= `turnierpro`), `KEY_PASSWORD` ein signiertes AAB.
-  **Eigenen Keystore für TurnierPro anlegen** (Anleitung oben im Workflow).
+  **Eigenen Keystore für Turnierkompass anlegen** (Anleitung oben im Workflow).
 - Version in `config.xml` **und** `APP_VERSION` in `index.html` vor jedem Store-Update erhöhen.
 - **iOS-Lokalisierung:** gebaut wird mit `cordova compile` (nicht `build`), weil `build` vorher erneut
   „prepare“ ausführt und dabei die eingebundenen Sprachordner wieder entfernt. Scheitert der Build mit

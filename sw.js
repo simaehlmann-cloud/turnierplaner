@@ -1,4 +1,4 @@
-/* TurnierPro Service Worker
+/* Turnierkompass Service Worker
  *
  * Strategie:
  *   - Seiten (index.html und die Rechtstexte): NETWORK FIRST.
@@ -9,7 +9,7 @@
  *   - Uebrige Assets (Icons, lib/): CACHE FIRST,
  *     da sie sich praktisch nie aendern und offline sofort da sein muessen.
  */
-const CACHE_NAME = 'turnierpro-v1.2';
+const CACHE_NAME = 'turnierpro-v1.3';
 const SHELL = './index.html';
 const ASSETS = [
   './',

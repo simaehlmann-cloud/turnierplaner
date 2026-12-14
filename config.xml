@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <!-- WICHTIG: Vor jedem Play-Store-Update die version erhoehen (z.B. 1.0.0 -> 1.0.1) -->
-<widget id="de.turnierpro.app" version="1.1.1" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+<widget id="de.turnierpro.app" version="1.2.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
     <!-- App-Name: Deutsch hier, Englisch in l10n/ (iOS: InfoPlist.strings,
          Android: values-en/strings.xml). Bei einer Umbenennung alle drei Stellen
          sowie APP_NAME in index.html, manifest.json und den Workflows anpassen. -->
-    <name>TurnierPro</name>
+    <name>Turnierkompass</name>
     <description>Turniere für Verein und Sportunterricht planen – Spielplan, Felder, Zeiten, Ergebnisse und Tabellen, auch Kinderfußball im Champions-League-System, komplett offline</description>
     <author email="smaehlmann.appdev@gmail.com">Simon Mählmann</author>
     <content src="index.html" />
@@ -14,7 +14,7 @@
     <allow-intent href="mailto:*" />
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
-    <!-- "TurnierPro bewerten": oeffnet direkt die Store-App -->
+    <!-- "Turnierkompass bewerten": oeffnet direkt die Store-App -->
     <allow-intent href="market:*" />
     <allow-intent href="itms-apps:*" />
 
@@ -94,15 +94,15 @@
              l10n/ios/en.lproj/InfoPlist.strings und werden vom Workflow per
              tools/ios_localize.rb eingebunden. Platzhaltertexte weist Apple ab. -->
         <edit-config target="NSCameraUsageDescription" file="*-Info.plist" mode="overwrite">
-            <string>TurnierPro nutzt die Kamera nur, wenn du ein Wappen oder Mannschaftsfoto aufnimmst oder den QR-Code eines Turniers scannst. Bilder bleiben auf deinem Gerät.</string>
+            <string>Turnierkompass nutzt die Kamera nur, wenn du ein Wappen oder Mannschaftsfoto aufnimmst oder den QR-Code eines Turniers scannst. Bilder bleiben auf deinem Gerät.</string>
         </edit-config>
         <edit-config target="NSPhotoLibraryUsageDescription" file="*-Info.plist" mode="overwrite">
-            <string>TurnierPro übernimmt nur das Bild, das du für ein Wappen oder Mannschaftsfoto auswählst. Es bleibt auf deinem Gerät.</string>
+            <string>Turnierkompass übernimmt nur das Bild, das du für ein Wappen oder Mannschaftsfoto auswählst. Es bleibt auf deinem Gerät.</string>
         </edit-config>
         <!-- "Bild sichern" im Teilen-Menue schreibt in die Fotomediathek.
              Fehlt dieser Text, beendet iOS die App ohne Rueckfrage. -->
         <edit-config target="NSPhotoLibraryAddUsageDescription" file="*-Info.plist" mode="overwrite">
-            <string>TurnierPro sichert auf deinen Wunsch exportierte Spielpläne und Tabellen über das Teilen-Menü.</string>
+            <string>Turnierkompass sichert auf deinen Wunsch exportierte Spielpläne und Tabellen über das Teilen-Menü.</string>
         </edit-config>
 
         <!-- Sprachen der App (App Store zeigt sie an; iOS waehlt danach den
